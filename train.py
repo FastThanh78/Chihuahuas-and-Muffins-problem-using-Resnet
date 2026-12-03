@@ -1,5 +1,6 @@
 import json
 import sys
+from pathlib import Path
 
 import torch
 from torch import nn
@@ -12,6 +13,8 @@ from torchvision import datasets, transforms
 from data_process import PROCESSED_FOLDER, STATS_FILE, IMAGE_SIZE, split_train_val
 
 from resnet_built_in import build_resnet, IMAGENET_MEAN, IMAGENET_STD
+
+WEIGHT_FOLDER = Path(__file__).parent / "models_weight"
 
 
 def load_data(batch_size=32, mean=None, std=None):
@@ -42,8 +45,8 @@ def load_data(batch_size=32, mean=None, std=None):
     train_dataset = Subset(train_full, train_indices)
     val_dataset = Subset(val_full, val_indices)
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=4)
-    val_loader = DataLoader(val_dataset, batch_size=64, num_workers=4)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=4, persistent_workers=True)
+    val_loader = DataLoader(val_dataset, batch_size=64, num_workers=4, persistent_workers=True)
     test_loader = DataLoader(test_dataset, batch_size=64, num_workers=4)
 
     return train_loader, val_loader, test_loader
@@ -98,7 +101,8 @@ def fit(model, name, loaders, lr, epochs, device="cuda"):
     loss_function = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=0.0001)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
-    best_path = name + "_best.pth"
+    WEIGHT_FOLDER.mkdir(exist_ok=True)
+    best_path = WEIGHT_FOLDER / (name + "_best.pth")
     best_val_accuracy = 0
 
     for epoch in range(epochs):
@@ -122,7 +126,7 @@ def fit(model, name, loaders, lr, epochs, device="cuda"):
     model.eval()
     dummy = torch.randn(2, 3, IMAGE_SIZE, IMAGE_SIZE, device=device)  # batch phải > 1, nếu = 1 thì batch bị cố định
     torch.onnx.export(
-        model, (dummy,), name + ".onnx",
+        model, (dummy,), WEIGHT_FOLDER / (name + ".onnx"),
         input_names=["image"], output_names=["logits"],
         dynamic_shapes={"x": {0: torch.export.Dim("batch", max=1024)}},
     )
@@ -146,7 +150,7 @@ if __name__ == "__main__":
     results = {}
     for name in names:
         if name == "scratch":
-            results[name] = train_scratch() 
+            results[name] = train_scratch()
         else:
-            finetune(name)
+            results[name] = finetune(name)
     print("test accuracy:", results)
