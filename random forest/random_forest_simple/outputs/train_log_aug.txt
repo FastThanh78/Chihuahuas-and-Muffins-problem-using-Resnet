@@ -1,0 +1,78 @@
+trích đặc trưng HSV + HOG + LBP 241.0 s | số bản augmentation mỗi ảnh train: 4
+
+random_forest_hsv_aug | train (21300, 256) | val (473, 256) | test (1184, 256)
+huấn luyện 5.6 s | train acc 1.0
+val acc 0.9091 | macro F1 0.9068 | log loss 0.2763 | đoán sai 43 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[252  24]
+ [ 19 178]]
+test acc 0.8826 | macro F1 0.882 | log loss 0.329 | đoán sai 139 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[565  75]
+ [ 64 480]]
+
+random_forest_hog_aug | train (21300, 1764) | val (473, 1764) | test (1184, 1764)
+huấn luyện 62.0 s | train acc 1.0
+val acc 0.778 | macro F1 0.7736 | log loss 0.4835 | đoán sai 105 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[217  59]
+ [ 46 151]]
+test acc 0.7779 | macro F1 0.7774 | log loss 0.4905 | đoán sai 263 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[489 151]
+ [112 432]]
+
+random_forest_hsv_hog_aug | train (21300, 2020) | val (473, 2020) | test (1184, 2020)
+huấn luyện 58.0 s | train acc 1.0
+val acc 0.9133 | macro F1 0.9111 | log loss 0.3202 | đoán sai 41 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[253  23]
+ [ 18 179]]
+test acc 0.8868 | macro F1 0.8862 | log loss 0.3455 | đoán sai 134 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[568  72]
+ [ 62 482]]
+
+random_forest_lbp_aug | train (21300, 320) | val (473, 320) | test (1184, 320)
+huấn luyện 12.6 s | train acc 1.0
+val acc 0.8288 | macro F1 0.8254 | log loss 0.3891 | đoán sai 81 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[229  47]
+ [ 34 163]]
+test acc 0.8412 | macro F1 0.8408 | log loss 0.3822 | đoán sai 188 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[528 112]
+ [ 76 468]]
+
+random_forest_hsv_lbp_aug | train (21300, 576) | val (473, 576) | test (1184, 576)
+huấn luyện 14.2 s | train acc 1.0
+val acc 0.9239 | macro F1 0.9222 | log loss 0.2658 | đoán sai 36 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[253  23]
+ [ 13 184]]
+test acc 0.9139 | macro F1 0.9135 | log loss 0.2781 | đoán sai 102 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[577  63]
+ [ 39 505]]
+
+random_forest_hog_lbp_aug | train (21300, 2084) | val (473, 2084) | test (1184, 2084)
+huấn luyện 65.3 s | train acc 1.0
+val acc 0.833 | macro F1 0.8301 | log loss 0.4039 | đoán sai 79 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[228  48]
+ [ 31 166]]
+test acc 0.8522 | macro F1 0.8519 | log loss 0.3949 | đoán sai 175 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[531 109]
+ [ 66 478]]
+
+random_forest_hsv_hog_lbp_aug | train (21300, 2340) | val (473, 2340) | test (1184, 2340)
+huấn luyện 62.2 s | train acc 1.0
+val acc 0.9302 | macro F1 0.9286 | log loss 0.2951 | đoán sai 33 / 473 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[256  20]
+ [ 13 184]]
+test acc 0.9096 | macro F1 0.9093 | log loss 0.3098 | đoán sai 107 / 1184 ảnh
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[573  67]
+ [ 40 504]]

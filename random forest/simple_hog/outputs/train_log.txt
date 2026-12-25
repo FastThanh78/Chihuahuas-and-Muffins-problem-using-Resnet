@@ -1,0 +1,8 @@
+trích đặc trưng 91.4 s
+số ảnh × số đặc trưng | train (4260, 1764) | val (473, 1764) | test (1184, 1764)
+random_forest fit 10.3 s | train acc 1.0 | val acc 0.7822
+random_forest test acc 0.7728
+confusion matrix (hàng = nhãn thật, cột = dự đoán; 0 = chihuahua, 1 = muffin):
+[[513 127]
+ [142 402]]
+test accuracy: 0.7728040540540541
